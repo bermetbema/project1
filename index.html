@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Работа с файлами & ОС</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+    <header id="navbar">
+        <nav class="container">
+            <a href="#hero" class="logo">Файловые данных</a>
+            <ul class="nav-links">
+                <li><a href="#what-files">Мир файлов</a></li>
+                <li><a href="#operations">Дестивия с файлами</a></li>
+                <li><a href="#file-system">Как ОС хранить данные</a></li>
+                <li><a href="#machine-independent">Общие характеристика</a></li>
+                <li><a href="#comparison">Анализ</a></li>
+                <li><a href="#gallery">Галерея</a></li>
+                <li><a href="#video">Обучающее видео</a></li>
+            </ul>
+            <button class="nav-toggle" aria-label="Открыть/закрыть меню">☰</button>
+        </nav>
+    </header>
+    <main>
+        <section id="hero" class="hero fade-in">
+            <div class="hero-content container">
+                <h1>Работа с файлами и свойства операционных систем.</h1>
+                <p>Как операционная система управляет данными, памятью и устройствами компьютера.
+                    Разбираем принципы работы файловых систем и ключевые свойства современных ОС.
+                </p>
+                <a href="#what-files" class="btn">Изучить тему.</a>
+                <a href="#video" class="btn btn-secondary">Смотреть разбор.</a>
+            </div>
+        </section>
+        <section id="what-files" class="section-card fade-in">
+            <div class="container">
+                <h2>Что такое работа с файлами</h2>
+                <p>Работа с файлами – это фундаментальная часть любой операционной системы. Компьютеру нужно хранить, читать и изменять данные, и эти возможности реализуются через файловую систему. Пользователь и приложения взаимодействуют с файлами, выполняя различные операции.</p>
+                <ul>
+                    <li><strong>Файл</strong> – это именованный набор данных</li>
+                    <li><strong>Директория/папка</strong> – контейнер для файлов</li>
+                    <li><strong>Файловая система</strong> – структура и методы, по которым ОС управляет файлами</li>
+                </ul>
+                <h3>Почему это важно?</h3>
+                <p>Понимание работы с файлами позволяет разрабатывать надежные приложения, управлять ресурсами и повышать безопасность системы.</p>
+            </div>
+        </section>
+        <section id="operations" class="section-card fade-in">
+            <div class="container">
+                <h2>Основные операции с файлами</h2>
+                <p>Каждая операция имеет свои параметры, результаты и ошибки:</p>
+                <ul>
+                    <li><strong>Create</strong> – создание нового файла.</li>
+                    <li><strong>Open</strong> – открытие существующего файла для доступа.</li>
+                    <li><strong>Read</strong> – чтение содержимого файла.</li>
+                    <li><strong>Write</strong> – запись новых данных или перезапись.</li>
+                    <li><strong>Delete</strong> – удаление файла из файловой системы.</li>
+                    <li><strong>Close</strong> – закрытие файла и освобождение ресурсов.</li>
+                </ul>
+                <p>Пример на псевдокоде:</p>
+                <pre><code>file = open("report.txt", "w");
+write(file, "Hello");
+close(file);
+</code></pre>
+            </div>
+        </section>
+        <section id="file-system" class="section-card fade-in">
+            <div class="container">
+                <h2>Файловая система</h2>
+                <p>Файловая система определяет, как данные организованы на носителе.</p>
+                <div class="grid-3">
+                    <div class="card">
+                        <h3>NTFS</h3>
+                        <p>Система Windows. Поддерживает журналы, права доступа, шифрование.</p>
+                    </div>
+                    <div class="card">
+                        <h3>FAT32</h3>
+                        <p>Старая система, совместима с множеством устройств, но без современных возможностей.</p>
+                    </div>
+                    <div class="card">
+                        <h3>ext4</h3>
+                        <p>Часто используется в Linux. Быстрая, надежная, поддерживает большие файлы.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="machine-independent" class="section-card fade-in">
+            <div class="container">
+                <h2>Машинно-независимые свойства операционных систем</h2>
+                <p>Машинно-независимые свойства – характеристики, которые не зависят от архитектуры конкретного процессора или оборудования.</p>
+                <ul>
+                    <li>Поддержка множества файловых систем</li>
+                    <li>Единообразный интерфейс для приложений</li>
+                    <li>Портируемость программ</li>
+                    <li>Управление памятью, сетью, процессами на уровне ОС</li>
+                </ul>
+                <p>Эти свойства обеспечивают, что приложения работают на разных машинах без изменений.</p>
+            </div>
+        </section>
+        <section id="comparison" class="section-card fade-in">
+            <div class="container">
+                <h2>Сравнение</h2>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Машинно-зависимые</th>
+                            <th>Машинно-независимые</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Размер слова, набор инструкций</td>
+                            <td>Файловые системы, API доступа к файлам</td>
+                        </tr>
+                        <tr>
+                            <td>Регистры процессора</td>
+                            <td>Модули управления памятью и процессами</td>
+                        </tr>
+                        <tr>
+                            <td>Аппаратное прерывание</td>
+                            <td>Интерфейсы ввода-вывода</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section id="gallery" class="section-card fade-in">
+            <div class="container">
+                <h2>Галерея</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item">
+                        <img src="./Сервер.png" alt="Сервер">
+                        <p class="gallery-caption">Сервер</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="./Файловая структура.png" alt="Файловая структура">
+                        <p class="gallery-caption"> Файловая структура</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="./50e46bfe63169183849e22198121ae5e.png" alt="Код">
+                        <p class="gallery-caption">Код</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="./Сеть.jpg" alt="Сеть">
+                        <p class="gallery-caption">Сеть</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="./Хранилище.png" alt="Хранилище">
+                        <p class="gallery-caption"> Хранилище</p>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="./Терминал.png" alt="Терминал">
+                        <p class="gallery-caption">Терминал</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="video" class="section-card fade-in">
+            <div class="container">
+                <h2>Обучающее видео</h2>
+                <div class="video-wrapper">
+                    
+<iframe width="560" height="315" src="https://www.youtube.com/embed/jX-1T_H6m18?si=JajqQPCNb1oY8_P7" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </div>
+        </section>
+        <section id="interactive" class="section-card fade-in">
+            <div class="container">
+                <h2>Интерактивный элемент</h2>
+                <p>Нажмите кнопку ниже, чтобы показать дополнительную информацию о машинно-независимых свойствах.</p>
+                <button id="toggle-info" class="btn">Показать детали</button>
+                <div id="extra-info" class="extra-info hidden">
+                    <p>Дополнительная информация: машинно-независимые свойства помогают операционной системе поддерживать переносимость и совместимость между разными аппаратными платформами. Они включают абстрагирование оборудования, унифицированные интерфейсы и стандартизированные форматы файлов.</p>
+                </div>
+            </div>
+        </section>
+        <section id="conclusion" class="section-card fade-in">
+            <div class="container">
+                <h2>Итог</h2>
+                <p>В результате работы мы изучили основы работы с файлами и основные операции: создание, чтение, запись и удаление. Также мы рассмотрели машинно-независимые свойства операционных систем, которые обеспечивают универсальность и работу программ на разных устройствах. Тема помогла нам лучше понять принципы функционирования операционной системы.</p>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026. КПОВ 23. Учебный проект.</p>
+            <p>
+ Над проектом работали:
+Бермет • Нуржанат • Медина • Азирет</p>
+        </div>
+    </footer> 
+    <script src="./script.js"></script>
+</body>
+</html>

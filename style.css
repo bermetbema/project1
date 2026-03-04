@@ -1,0 +1,396 @@
+/* базовые стили */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    background: linear-gradient(135deg, #050f25 0%, #0a1835 25%, #050f25 50%, #0a1835 75%, #050f25 100%);
+    background-size: 400% 400%;
+    background-attachment: fixed;
+    animation: backgroundShift 20s ease infinite;
+    line-height: 1.6;
+    position: relative;
+    overflow-x: hidden;
+}
+/* Электронный фон с сетью и эффектами */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        /* главные светящиеся одна - на подобо центра */
+        radial-gradient(circle at 15% 20%, rgba(96, 118, 212, 0.5) 0%, rgba(96, 118, 212, 0.2) 10%, transparent 30%),
+        radial-gradient(circle at 85% 75%, rgba(96, 118, 212, 0.45) 0%, rgba(96, 118, 212, 0.15) 12%, transparent 35%),
+        radial-gradient(circle at 50% 50%, rgba(96, 118, 212, 0.3) 0%, transparent 40%),
+        /* горизонтальные неоновые трассы */
+        linear-gradient(90deg, transparent 0%, rgba(96, 118, 212, 0.2) 20%, rgba(96, 118, 212, 0.2) 50%, rgba(96, 118, 212, 0.15) 80%, transparent 100%),
+        /* вертикальные неоновые трассы */
+        linear-gradient(0deg, transparent 0%, rgba(96, 118, 212, 0.2) 25%, rgba(96, 118, 212, 0.2) 50%, rgba(96, 118, 212, 0.15) 75%, transparent 100%),
+        /* сетка дополнительная */
+        linear-gradient(0deg, rgba(96, 118, 212, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(96, 118, 212, 0.08) 1px, transparent 1px),
+        /* Маленькие светящиеся ноды */
+        radial-gradient(circle at 30% 25%, rgba(82, 108, 221, 0.6) 0%, transparent 3%),
+        radial-gradient(circle at 70% 40%, rgba(96, 118, 212, 0.5) 0%, transparent 2.5%),
+        radial-gradient(circle at 20% 60%, rgba(96, 118, 212, 0.5) 0%, transparent 3%),
+        radial-gradient(circle at 80% 85%, rgba(96, 118, 212, 0.5) 0%, transparent 2.5%),
+        radial-gradient(circle at 50% 30%, rgba(0, 220, 255, 0.5) 0%, transparent 2%);
+    background-size: auto auto, auto auto, auto auto, 100% 100%, 100% 100%, 70px 70px, 70px 70px, auto auto, auto auto, auto auto, auto auto, auto auto;
+    animation: gridShift 35s linear infinite, particleFloat 30s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+}
+/* Второй слой для дополнительного свечения */
+body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(ellipse 800px 600px at 20% 30%, rgba(0, 200, 255, 0.15) 0%, transparent 40%),
+        radial-gradient(ellipse 800px 600px at 80% 70%, rgba(0, 150, 255, 0.12) 0%, transparent 40%),
+        radial-gradient(ellipse at center, transparent 0%, rgba(5, 15, 37, 0.4) 100%);
+    pointer-events: none;
+    z-index: 0;
+    animation: glowPulse 8s ease-in-out infinite;
+}
+body > * {
+    position: relative;
+    z-index: 1;
+}
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 0;
+}
+a {
+    color: inherit;
+    text-decoration: none;
+}
+h1, h2, h3 {
+    margin-top: 0;
+}
+/* навигация */
+header#navbar {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    left: 0;
+    background: rgba(30, 60, 114, 0.85);
+    z-index: 1000;
+    backdrop-filter: blur(5px);
+}
+nav.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0;
+}
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+}
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+}
+.nav-links li a {
+    color: #fff;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    transition: background 0.3s;
+}
+.nav-links li a:hover {
+    background: rgba(255,255,255,0.2);
+}
+.nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    color: #fff;
+    cursor: pointer;
+}
+/* Hero секция */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    text-align: center;
+    color: #fff;
+    padding-top: 60px; /* для navbar */
+}
+.hero-content h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+}
+.btn {
+    display: inline-block;
+    padding: 0.75rem 2rem;
+    background: linear-gradient(135deg, #6076d4 0%, #5568c2 100%);
+    color: #fff;
+    border: 2px solid #6076d4;
+    border-radius: 50px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 15px rgba(96, 118, 212, 0.3), 0 0 20px rgba(96, 118, 212, 0.2);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+    animation: buttonPulse 2s ease-in-out infinite;
+}
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+.btn:hover::before {
+    left: 100%;
+}
+.btn:hover {
+    background: linear-gradient(135deg, #5568c2 0%, #4452aa 100%);
+    transform: translateY(-3px) scale(1.08);
+    box-shadow: 0 12px 30px rgba(96, 118, 212, 0.6), 0 0 30px rgba(96, 118, 212, 0.5);
+    border-color: #4452aa;
+}
+
+/* вторичная кнопка */
+.btn-secondary {
+    background: linear-gradient(135deg, #6076d4 0%, #5568c2 100%);
+    margin-left: 1rem;
+    border-color: #6076d4;
+    box-shadow: 0 4px 15px rgba(96, 118, 212, 0.3), 0 0 20px rgba(96, 118, 212, 0.2);
+}
+.btn-secondary:hover {
+    background: linear-gradient(135deg, #5568c2 0%, #4452aa 100%);
+    box-shadow: 0 12px 30px rgba(96, 118, 212, 0.6), 0 0 30px rgba(96, 118, 212, 0.5);
+    transform: translateY(-3px) scale(1.08);
+    color: #fff;
+    border-color: #4452aa;
+}
+
+/* секции-карточки */
+.section-card {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    margin-top: 80px;
+    padding: 2rem;
+    color: #333;
+}
+/* таблица */
+.comparison-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+/* вспомогательные сетки и карточки */
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+.card {
+    background: #fff;
+    padding: 1rem;
+    border-radius: 8px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+.comparison-table th,
+.comparison-table td {
+    padding: 0.75rem;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+.comparison-table th {
+    background: #f4f4f4;
+}
+/* галерея */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+.gallery-item {
+    text-align: center;
+}
+.gallery-item img {
+    width: 100%;
+    border-radius: 4px;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+.gallery-item img:hover {
+    transform: scale(1.05);
+}
+.gallery-caption {
+    margin-top: 0.75rem;
+    font-weight: 600;
+    color: #555;
+    font-size: 1rem;
+}
+/* видео */
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+}
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 8px;
+}
+/* интерактив */
+.extra-info {
+    margin-top: 1rem;
+    background: #f9f9f9;
+    padding: 1rem;
+    border-left: 4px solid #ff6b6b;
+    border-radius: 4px;
+}
+.hidden {
+    display: none;
+}
+/* анимация fade-in */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+/* футер */
+.footer {
+    background: rgba(30, 60, 114, 0.85);
+    color: #fff;
+    text-align: center;
+    padding: 1rem 0;
+    margin-top: 80px;
+}
+/* адаптивность */
+@keyframes backgroundShift {
+    0% {
+        background-position: 0% 50%;
+    }
+    25% {
+        background-position: 25% 40%;
+    }
+    50% {
+        background-position: 50% 50%;
+    }
+    75% {
+        background-position: 75% 60%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+@keyframes gridShift {
+    0% {
+        background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+    }
+    100% {
+        background-position: 0 0, 0 0, 0 0, 60px 60px, 60px 60px, 100px 100px, 100px 100px;
+    }
+}
+@keyframes glowPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 1.2;
+    }
+}
+@keyframes particleFloat {
+    0% {
+        transform: translateY(0px) translateX(0px);
+    }
+    25% {
+        transform: translateY(-30px) translateX(15px);
+    }
+    50% {
+        transform: translateY(-60px) translateX(-20px);
+    }
+    75% {
+        transform: translateY(-30px) translateX(25px);
+    }
+    100% {
+        transform: translateY(0px) translateX(0px);
+    }
+}
+@keyframes buttonPulse {
+    0%, 100% {
+        box-shadow: 0 4px 15px rgba(96, 118, 212, 0.3), 0 0 20px rgba(96, 118, 212, 0.2);
+    }
+    50% {
+        box-shadow: 0 4px 15px rgba(96, 118, 212, 0.5), 0 0 30px rgba(96, 118, 212, 0.4);
+    }
+}
+.btn-secondary {
+    animation: buttonPulseBlue 2s ease-in-out infinite;
+}
+@keyframes buttonPulseBlue {
+    0%, 100% {
+        box-shadow: 0 4px 15px rgba(96, 118, 212, 0.3), 0 0 20px rgba(96, 118, 212, 0.2);
+    }
+    50% {
+        box-shadow: 0 4px 15px rgba(96, 118, 212, 0.5), 0 0 30px rgba(96, 118, 212, 0.4);
+    }
+}
+/* адаптивность */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+        flex-direction: column;
+        background: rgba(30, 60, 114, 0.95);
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        padding: 1rem;
+    }
+    .nav-links.show {
+        display: flex;
+    }
+    .nav-toggle {
+        display: block;
+    }
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+}
